@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duely - your paperwork deadline radar</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<header>
+  <h1>Duely <small>paperwork deadline radar</small></h1>
+  <label data-auth="header">User <input id="user" size="12"></label>
+  <label data-auth="jwt">Token <input id="token" size="24" placeholder="paste access token"></label>
+  <span id="env" class="pill"></span>
+</header>
+
+<main>
+  <section class="wide">
+    <h2>At a glance</h2>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section>
+    <h2>Upload a document</h2>
+    <form id="upload">
+      <input type="file" name="file" accept=".pdf,.png,.jpg,.jpeg,.txt" capture="environment" required>
+      <button>Upload</button>
+    </form>
+    <p class="muted">Leases, insurance policies, warranties, subscriptions, bills, government notices.
+      Duely finds the dates and tells you what to do.</p>
+  </section>
+
+  <section>
+    <h2>Add a deadline manually</h2>
+    <form id="manual">
+      <input name="title" placeholder="e.g. Passport renewal" required>
+      <input name="due_date" type="date" required>
+      <select name="kind">
+        <option value="renewal">Renewal</option><option value="cancellation_deadline">Cancellation deadline</option>
+        <option value="payment">Payment</option><option value="expiry">Expiry</option>
+        <option value="warranty_end">Warranty end</option><option value="other">Other</option>
+      </select>
+      <input name="amount" type="number" step="0.01" placeholder="Amount (optional)">
+      <button>Add</button>
+    </form>
+  </section>
+
+  <section class="wide">
+    <h2>Upcoming deadlines</h2>
+    <table><thead><tr><th>Due</th><th>What</th><th>Action</th><th>Amount</th><th></th></tr></thead>
+      <tbody id="obligations"></tbody></table>
+  </section>
+
+  <section class="wide">
+    <h2>Documents</h2>
+    <table><thead><tr><th>File</th><th>Status</th><th>Type</th><th>Summary</th><th></th></tr></thead>
+      <tbody id="documents"></tbody></table>
+  </section>
+</main>
+<div id="toast" class="toast" hidden></div>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
